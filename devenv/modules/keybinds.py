@@ -206,6 +206,9 @@ _CLEANSHOT_PLIST = "Library/Preferences/pl.maketheweb.cleanshotx.plist"
 _CLEANSHOT_AFTER_CAPTURE_KEYS = ("afterScreenshotActions", "afterVideoActions")
 _CLEANSHOT_AFTER_CAPTURE_JSON = "[0,1]"  # 0 = Quick Access Overlay, 1 = Copy
 _CLEANSHOT_ASK_DESTINATION_KEY = "popupAskForDestinationWhenSaving"
+# Quick Access Overlay on the RIGHT edge (Settings → Quick Access → Position on
+# screen). CleanShot defaults to the bottom-left, where chat windows usually sit.
+_CLEANSHOT_OVERLAY_LEFT_KEY = "popupOnLeftEdge"
 
 # CleanShot's Option+Shift+S is an IN-APP global hotkey, so CleanShot must be
 # RUNNING for it to fire — but the cask doesn't make it launch at login, so a
@@ -271,7 +274,8 @@ _CLEANSHOT_CHECKLIST = """\
     3. Option+Shift+S → "Capture Area" and screen-freeze are both set for you —
        restart CleanShot X once so it picks them up. If the shortcut didn't take,
        set it by hand: Settings → Shortcuts → "Capture Area" → record ⌥⇧S.
-       Captures land on the clipboard; the Quick Access Overlay saves to a file.
+       Captures land on the clipboard; the Quick Access Overlay (bottom-right)
+       saves to a file.
 """
 
 _PERMISSION_CHECKLIST = """\
@@ -561,6 +565,9 @@ class KeybindsModule(Module):
         ctx.run("osascript", "-e", 'quit app "CleanShot X"', check=False)
         ctx.run("defaults", "write", _CLEANSHOT_DOMAIN, _CLEANSHOT_ASK_DESTINATION_KEY,
                 "-bool", "true", check=False)
+        ctx.run("defaults", "write", _CLEANSHOT_DOMAIN, _CLEANSHOT_OVERLAY_LEFT_KEY,
+                "-bool", "false", check=False)
+        ctx.ok("CleanShot Quick Access Overlay on the right edge of the screen")
         plist = ctx.home_dir / _CLEANSHOT_PLIST
         if plist.exists():
             for key in _CLEANSHOT_AFTER_CAPTURE_KEYS:
