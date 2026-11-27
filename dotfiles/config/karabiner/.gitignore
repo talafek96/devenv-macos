@@ -1,0 +1,4 @@
+# Karabiner writes these next to karabiner.json (~/.config/karabiner links here).
+automatic_backups/
+assets/
+*.bak*

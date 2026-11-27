@@ -1,5 +1,4 @@
 {
-    "global": { "unsafe_ui": true },
     "machine_specific": {
         "krbn-5a4ad929-471a-450b-ad1b-7351eeeec360": {
             "enable_multitouch_extension": true,
@@ -2459,8 +2458,6 @@
                     }
                 ]
             },
-            "devices": [],
-            "fn_function_keys": [],
             "name": "Default profile",
             "selected": true,
             "virtual_hid_keyboard": { "keyboard_type_v2": "ansi" }

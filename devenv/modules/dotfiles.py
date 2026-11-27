@@ -22,7 +22,10 @@ DOTFILES: dict[str, str] = {
     "zsh_aliases": ".zsh_aliases_shared",
     "config/zellij/config.kdl": ".config/zellij/config.kdl",
     "config/ghostty/config": ".config/ghostty/config",
-    "config/karabiner/karabiner.json": ".config/karabiner/karabiner.json",
+    # The whole folder, not just karabiner.json: Karabiner saves by replacing
+    # the file, which turns a file symlink into a plain copy (Karabiner's docs
+    # recommend linking the folder). Its backups/assets there are gitignored.
+    "config/karabiner": ".config/karabiner",
     # VS Code user settings (not a dotfile — macOS App Support path).
     "vscode/settings.json": "Library/Application Support/Code/User/settings.json",
 }
@@ -30,7 +33,7 @@ DOTFILES: dict[str, str] = {
 # Symlinks that are only created when their feature is opted in. Keyed by the
 # DOTFILES source path → a predicate over the Context.
 _OPTIN_DOTFILES = {
-    "config/karabiner/karabiner.json": lambda ctx: ctx.karabiner_enabled,
+    "config/karabiner": lambda ctx: ctx.karabiner_enabled,
 }
 
 # ── Private config template ─────────────────────────────────

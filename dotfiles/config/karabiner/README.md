@@ -6,11 +6,12 @@ summarizes it). The goal is a **Windows-style muscle memory** on macOS: `Ctrl`
 does what `Cmd` does, the Windows key drives window/launcher actions, and an
 external PC keyboard's modifiers sit where a Mac user expects.
 
-Deployed as a symlink by the `dotfiles` module and only active when Karabiner is
-installed (opt-in: `DEVENV_KARABINER=1`). Reload after edits:
+Deployed by the `dotfiles` module, which links the whole `~/.config/karabiner`
+folder here (so edits made in Karabiner's settings land in this file), and only
+active when Karabiner is installed (opt-in: `DEVENV_KARABINER=1`). Reload after edits:
 
 ```bash
-launchctl kickstart -k "gui/$(id -u)/org.pqrs.service.agent.Karabiner-Console-User-Server"
+launchctl kickstart -k "gui/$(id -u)/org.pqrs.service.agent.Karabiner-Console-User-Server-v3"   # 17.0+ (16.x: no -v3)
 ```
 
 ## Conventions used below

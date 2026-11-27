@@ -24,8 +24,8 @@ _ACTIVATE_SETTINGS = ("/System/Library/PrivateFrameworks/SystemAdministration"
 _DEFAULTS = [
     # Globe/fn = its native macOS dual role: a lone TAP cycles input sources
     # (1 = Change Input Source), and HOLDING it is the fn modifier. Both are
-    # stock behavior; Karabiner does NOT remap the F-row (fn_function_keys is []
-    # in karabiner.json) so macOS owns it. Read at login → effective next login.
+    # stock behavior; Karabiner does NOT remap the F-row (no fn_function_keys
+    # overrides in karabiner.json) so macOS owns it. Read at login → effective next login.
     ("com.apple.HIToolbox", "AppleFnUsageType", "-int", "1"),
     # F1-F12 are standard function keys; fn+F-row = hardware (brightness/volume/
     # media/etc.). Required now that Karabiner no longer forces the F-row — macOS
@@ -250,10 +250,13 @@ _SCREENSHOT_HOTKEYS_DISABLED = {
 _GHOSTTY_APP_SUPPORT = "Library/Application Support/com.mitchellh.ghostty/config"
 
 _KARABINER_CHECKLIST = """\
-  Karabiner-Elements (the keymap won't work until all three are done):
+  Karabiner-Elements (the keymap won't work until all four are done):
     1. Open Karabiner-Elements → approve the driver / system-extension prompt.
-    2. System Settings → Privacy & Security → Input Monitoring   → enable Karabiner.
-    3. System Settings → Privacy & Security → Accessibility        → enable Karabiner.
+    2. System Settings → General → Login Items & Extensions → Background App
+       Activity → enable "Karabiner-Elements Privileged Daemons v3" (17.0+;
+       re-check it after Karabiner updates).
+    3. System Settings → Privacy & Security → Input Monitoring   → enable Karabiner.
+    4. System Settings → Privacy & Security → Accessibility        → enable Karabiner.
 """
 
 _CLEANSHOT_CHECKLIST = """\

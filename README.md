@@ -103,10 +103,12 @@ export DEVENV_KARABINER=1 DEVENV_CLEANSHOT=1
   Cmd+arrows → zellij pane focus. Ends
   with an optional include of `~/.config/ghostty/local.conf` (not tracked) for
   machine-local, personal-taste settings like `theme = …`.
-- **`~/.config/karabiner/karabiner.json`** *(opt-in — `DEVENV_KARABINER=1`)* —
+- **`~/.config/karabiner/`** *(opt-in — `DEVENV_KARABINER=1`)* — `karabiner.json`,
   the Windows-feel keymap (Windows shortcut translations on the Control key,
   ⌥+Shift language switch, the function-key row scheme below, and more). The
-  globe/fn key is left **native** (see below). Only symlinked when opted in.
+  globe/fn key is left **native** (see below). Only symlinked when opted in. The
+  whole folder is linked so changes made in Karabiner's settings land in the repo
+  (Karabiner replaces a linked file with a plain copy when it saves).
 - **`~/Library/Application Support/Code/User/settings.json`** — VS Code user
   settings (format-on-save, 100-col ruler, zsh terminal, telemetry off, …).
 - **`~/.config/vorssaint/settings.plist`** — Vorssaint's modules and settings
@@ -334,7 +336,7 @@ only apply this after a logout.
 ### Function-key row (F1–F12) & the globe/fn key
 
 The globe/fn key keeps its **full native dual role** — Karabiner does **not**
-touch the F-row (`fn_function_keys` is `[]`), so macOS owns it entirely, exactly
+touch the F-row (no `fn_function_keys` overrides), so macOS owns it entirely, exactly
 like a stock Mac:
 
 - **Tap globe** → cycle keyboard input sources (`AppleFnUsageType = 1`).
@@ -347,7 +349,8 @@ like a stock Mac:
 
 > The critical bit: **don't let Karabiner remap the F-row.** Any `fn_function_keys`
 > override stops macOS's native `fn`→hardware inversion from applying, which
-> silently breaks `globe+F1..F12`. Leave it `[]` and let `fnState` do the work.
+> silently breaks `globe+F1..F12`. Leave it out (Karabiner drops an empty list
+> when it saves) and let `fnState` do the work.
 
 > Ctrl is the **physical Control key** (native), which drives all the
 > Windows-style `Ctrl+…` translations. The bottom-left **corner** key is fn, as
