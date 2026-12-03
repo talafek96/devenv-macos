@@ -37,6 +37,8 @@ on_force_close "detach"
 session_serialization true
 
 // ── UI ─────────────────────────────────────────────────────
+// Theme picked from the Settings screen (right-click → Settings… → Themes).
+theme "iceberg-dark"
 pane_frames true
 auto_layout true
 simplified_ui false
