@@ -1,5 +1,6 @@
 // ~/.config/zellij/config.kdl — managed by devenv
-// symlinked from ~/devenv/dotfiles/config/zellij/config.kdl
+// Built into ~/.config/zellij/config.kdl together with the untracked
+// ~/.config/zellij/config.private.kdl (devenv/zellij_config.py).
 //
 // Zellij quick reference (non-colliding / "unlock first" mode):
 //   Ctrl+G        unlock (enter Normal mode) — then press a key:
@@ -37,8 +38,8 @@ on_force_close "detach"
 session_serialization true
 
 // ── UI ─────────────────────────────────────────────────────
-// Theme picked from the Settings screen (right-click → Settings… → Themes).
-theme "iceberg-dark"
+// Theme: personal, set in ~/.config/zellij/config.private.kdl (a theme picked
+// in the Settings screen is moved there automatically).
 pane_frames true
 auto_layout true
 simplified_ui false

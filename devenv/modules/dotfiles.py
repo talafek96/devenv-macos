@@ -9,8 +9,31 @@ from __future__ import annotations
 import os
 import subprocess
 from datetime import datetime
+from pathlib import Path
 
+from devenv import launchagents, zellij_config
 from devenv.modules import Module
+
+# zellij's config.kdl is built from the repo's config plus the untracked
+# ~/.config/zellij/config.private.kdl (see devenv/zellij_config.py). This agent
+# rebuilds it whenever either source changes or zellij's Settings screen saves.
+_ZELLIJ_WATCH_LABEL = "com.devenv.zellij-config"
+_ZELLIJ_WATCH_PLIST = """\
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.devenv.zellij-config</string>
+  <key>ProgramArguments</key>
+  <array><string>/usr/bin/python3</string><string>{script}</string></array>
+  <key>WatchPaths</key>
+  <array><string>{shared}</string><string>{private}</string><string>{target}</string></array>
+  <key>RunAtLoad</key><true/>
+  <key>StandardOutPath</key><string>{log}</string>
+  <key>StandardErrorPath</key><string>{log}</string>
+</dict>
+</plist>
+"""
 
 # ── Dotfile map ─────────────────────────────────────────────
 # Key:   path under dotfiles/   Value: target path in $HOME (usually with leading dot)
@@ -20,7 +43,7 @@ DOTFILES: dict[str, str] = {
     # Shared, repo-managed shell aliases (sourced by ~/.zshrc before the
     # personal, untracked ~/.zsh_aliases).
     "zsh_aliases": ".zsh_aliases_shared",
-    "config/zellij/config.kdl": ".config/zellij/config.kdl",
+    # zellij's config.kdl is generated, not linked (see _write_zellij_config).
     "config/ghostty/config": ".config/ghostty/config",
     # The whole folder, not just karabiner.json: Karabiner saves by replacing
     # the file, which turns a file symlink into a plain copy (Karabiner's docs
@@ -107,6 +130,7 @@ class DotfilesModule(Module):
 
     def run(self, ctx) -> None:
         self._link_dotfiles(ctx)
+        self._write_zellij_config(ctx)
         self._apply_gitconfig(ctx)
         self._create_private_config(ctx)
         self._create_personal_aliases(ctx)
@@ -145,6 +169,28 @@ class DotfilesModule(Module):
             except OSError as exc:
                 ctx.err(f"Failed to link {dst}: {exc}")
                 continue
+
+    # ── zellij config ───────────────────────────────────────
+
+    def _write_zellij_config(self, ctx) -> None:
+        if zellij_config.ensure_private():
+            ctx.ok(f"Created {zellij_config.PRIVATE} (your personal zellij settings, e.g. theme)")
+        try:
+            moved, _, backup = zellij_config.apply()
+        except OSError as exc:
+            ctx.err(f"zellij config not written: {exc}")
+            return
+        if moved:
+            ctx.ok(f"Moved zellij Settings-screen options to {zellij_config.PRIVATE.name}: "
+                   + ", ".join(moved))
+        if backup:
+            ctx.warn(f"Backed up a hand-made {zellij_config.TARGET} -> {backup}")
+        log = ctx.home_dir / "Library/Logs/devenv-zellij-config.log"
+        launchagents.ensure(ctx, _ZELLIJ_WATCH_LABEL, _ZELLIJ_WATCH_PLIST.format(
+            script=Path(zellij_config.__file__).resolve(), shared=zellij_config.SHARED,
+            private=zellij_config.PRIVATE, target=zellij_config.TARGET, log=log))
+        ctx.ok(f"{zellij_config.TARGET} built from the repo config + "
+               f"{zellij_config.PRIVATE.name} (rebuilt on save; log: {log})")
 
     # ── git config ──────────────────────────────────────────
 

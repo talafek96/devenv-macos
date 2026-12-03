@@ -97,6 +97,8 @@ export DEVENV_KARABINER=1 DEVENV_CLEANSHOT=1
   your machine-local aliases override the shared ones.
 - **`~/.inputrc`** — readline: case-insensitive completion, prefix history search.
 - **`~/.config/zellij/config.kdl`** — locked-mode, mouse copy, Alt keybindings.
+  Built (not linked) from the repo's config plus your untracked
+  `~/.config/zellij/config.private.kdl`; see [Private config](#private-config).
 - **`~/.config/ghostty/config`** — Windows-Terminal keybinds, `option-as-alt=left`,
   text paste on Ctrl+V *and* Ctrl+Shift+V, Claude Code **image paste on Cmd+V**
   (Cmd+V emits the Ctrl+V byte Claude catches to paste a clipboard image),
@@ -366,6 +368,15 @@ sourced *after* the shared `~/.zsh_aliases_shared`, so your entries win.
 `~/.config/ghostty/local.conf` plays the same role for Ghostty: the tracked
 config ends with `config-file = ?~/.config/ghostty/local.conf` (the `?` makes it
 optional), so personal-taste overrides like `theme = …` live outside the repo.
+
+`~/.config/zellij/config.private.kdl` does the same for zellij, which has no
+include: setup builds the `config.kdl` zellij reads from the repo's
+`dotfiles/config/zellij/config.kdl` plus this file (a top-level option here,
+e.g. `theme "nord"`, replaces the repo's). A LaunchAgent rebuilds it whenever
+either file is saved, and zellij reloads it live. A theme or other option you
+save from zellij's own Settings screen (right-click → Settings…) is moved into
+the private file automatically, so it stays yours and survives rebuilds (log in
+`~/Library/Logs/devenv-zellij-config.log`).
 
 `~/.config/vorssaint/settings.private.plist` is created (not tracked) for
 machine-specific Vorssaint settings. Setup merges it on top of the repo's

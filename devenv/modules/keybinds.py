@@ -8,11 +8,10 @@ them and prints what still needs a manual click.
 
 from __future__ import annotations
 
-import os
 import plistlib
 from pathlib import Path
 
-from devenv import vorssaint_settings
+from devenv import launchagents, vorssaint_settings
 from devenv.modules import Module
 
 _ACTIVATE_SETTINGS = ("/System/Library/PrivateFrameworks/SystemAdministration"
@@ -494,21 +493,7 @@ class KeybindsModule(Module):
     # agent needs no reload.
     def _ensure_login_item(self, ctx, label: str, plist_text: str,
                            start: bool = False) -> None:
-        agents = ctx.home_dir / "Library/LaunchAgents"
-        agents.mkdir(parents=True, exist_ok=True)
-        plist = agents / f"{label}.plist"
-        changed = not plist.exists() or plist.read_text() != plist_text
-        if changed:
-            plist.write_text(plist_text)
-        # Reload only when needed: a reload re-runs RunAtLoad, and `open -a` on
-        # an app that's already running pops its window (Maccy's history).
-        loaded = ctx.run("launchctl", "list", label, capture=True, check=False).returncode == 0
-        if loaded and not changed:
-            if start:
-                ctx.run("launchctl", "kickstart", f"gui/{os.getuid()}/{label}", check=False)
-            return
-        ctx.run("launchctl", "unload", str(plist), check=False)
-        ctx.run("launchctl", "load", "-w", str(plist), check=False)
+        launchagents.ensure(ctx, label, plist_text, start=start)
 
     # Screenshot on Option+Shift+S — Windows `Win+Shift+S`.
     def _bind_screenshot_hotkey(self, ctx) -> None:
