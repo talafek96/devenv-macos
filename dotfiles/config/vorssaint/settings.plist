@@ -176,7 +176,8 @@
     <!-- ── System monitors: appearance, sampling, alert thresholds ── -->
     <key>menuBarMetricAppearance</key><string>values</string>
     <key>monitorMemoryMetric</key><string>used</string>
-    <key>monitorIntervalSeconds</key><integer>2</integer>
+    <!-- 5 s, not 2: the menu-bar monitors were most of Vorssaint's CPU. -->
+    <key>monitorIntervalSeconds</key><integer>5</integer>
     <key>monitorPwrTemperature</key><true/>
     <key>monitorAlertCPUThreshold</key><integer>90</integer>
     <key>monitorAlertCPUTemperatureThreshold</key><integer>90</integer>
