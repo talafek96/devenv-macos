@@ -22,7 +22,7 @@ launchctl kickstart -k "gui/$(id -u)/org.pqrs.service.agent.Karabiner-Console-Us
   **Option (⌥)** (see modifier swap below), and several `Win`+key combos are
   captured here for window management and launching.
 - Many rules are **context-scoped**: excluded in the terminal (Ghostty), in
-  Jump Desktop (remote sessions), or limited to browsers — noted per row.
+  remote-desktop apps (Jump, RustDesk, Windows App), or limited to browsers — noted per row.
 - The modifier swap is **external keyboards only** (`device_unless
   is_built_in_keyboard`); the built-in MacBook keyboard is never remapped.
 
@@ -123,10 +123,14 @@ Caps Lock on.
 | Ctrl+= / Ctrl+- / Ctrl+0 | Zoom in / out / reset | |
 | Cmd+N / Cmd+Shift+N | Option+N / Option+Shift+N | Edge only (extension quirk) |
 
-## Jump Desktop (remote sessions)
+## Remote sessions (Jump Desktop, RustDesk, Windows App)
 
-Inside Jump Desktop the modifiers use a different scheme so shortcuts pass
-through to the remote Windows machine correctly:
+Remote-desktop apps are treated alike: every rule that is "not in Jump" is also
+off in RustDesk (`com.carriez.rustdesk`) and Windows App / Remote Desktop
+(`com.microsoft.rdc.macos`), so keys like Win, Alt+F4 and Ctrl+C reach the
+remote Windows machine untouched. Inside them the modifiers use a different
+scheme so shortcuts pass through correctly (Alt+Tab is Left Command+Tab, which
+macOS then never sees as its own app switcher):
 
 | Physical key | Sends |
 |---|---|
