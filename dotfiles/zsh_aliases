@@ -6,6 +6,7 @@
 # belong in ~/.zsh_aliases (not tracked).
 
 # Claude Code: run the CLI in bypass-permissions mode so it doesn't stop to ask
-# for approval on every edit / command. The native `claude` CLI lives in
-# ~/.local/bin (put on PATH by ~/.zshrc).
-alias claude='claude --dangerously-skip-permissions'
+# for approval on every edit / command, with Claude in Chrome on (browser tools
+# through the Chrome extension; `claude --no-chrome` turns it off for one run).
+# The native `claude` CLI lives in ~/.local/bin (put on PATH by ~/.zshrc).
+alias claude='claude --dangerously-skip-permissions --chrome'

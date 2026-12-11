@@ -92,7 +92,8 @@ export DEVENV_KARABINER=1 DEVENV_CLEANSHOT=1
   Homebrew shellenv, safe aliases (`ll`/`la`/`gs`/…), `extract()`, macOS color.
 - **`~/.zsh_aliases_shared`** — shared, repo-managed aliases (symlinked from
   `dotfiles/zsh_aliases`), sourced by `~/.zshrc`. Ships e.g. `claude` →
-  `claude --dangerously-skip-permissions` (bypass-permissions mode). A personal,
+  `claude --dangerously-skip-permissions --chrome` (bypass-permissions mode with
+  Claude in Chrome on). A personal,
   untracked **`~/.zsh_aliases`** is created alongside it and sourced *last*, so
   your machine-local aliases override the shared ones.
 - **`~/.inputrc`** — readline: case-insensitive completion, prefix history search.
