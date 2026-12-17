@@ -140,6 +140,7 @@
       <string>us.zoom.xos</string>                <!-- calls / reminders -->
       <string>com.microsoft.OneDrive-mac</string> <!-- keeps syncing -->
       <string>com.google.drivefs</string>         <!-- keeps syncing -->
+      <string>com.meta.endo</string>              <!-- Muse (Meta): keeps running in the background -->
     </array>
 
     <!-- ── Displays ───────────────────────────────────────────────── -->
