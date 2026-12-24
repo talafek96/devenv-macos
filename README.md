@@ -451,6 +451,8 @@ devenv-macos/
 
 ## Testing
 
+Contributing (branch names, PR rules, checks): see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ```bash
 make check    # shellcheck + py_compile + module discovery + karabiner.json validation
 ```
