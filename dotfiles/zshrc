@@ -143,17 +143,25 @@ _git_prompt_info() {
     echo "$result"
 }
 
+# Cache the git part of the prompt so holding Enter doesn't run `git status`
+# for every new prompt. The cache is refreshed when a command ran (preexec,
+# which zsh doesn't call for an empty Enter), when the directory changed
+# (chpwd), or when the last refresh is at least a second old, which picks up
+# changes made elsewhere (an editor, another pane).
 zmodload zsh/datetime
-_git_prompt_cache=""
-_git_prompt_cache_time=0
+autoload -Uz add-zsh-hook
+typeset -g _git_prompt_cache="" _git_prompt_cache_time=0 _git_prompt_stale=1
+_git_prompt_mark_stale() { _git_prompt_stale=1 }
+add-zsh-hook preexec _git_prompt_mark_stale
+add-zsh-hook chpwd _git_prompt_mark_stale
 
 precmd() {
     local last_exit=$?
 
-    # run git commands only once a second to not slow down the terminal
-    if (( EPOCHREALTIME - _git_prompt_cache_time >= 1 )); then
+    if (( _git_prompt_stale || EPOCHREALTIME - _git_prompt_cache_time >= 1 )); then
         _git_prompt_cache=$(_git_prompt_info)
         _git_prompt_cache_time=$EPOCHREALTIME
+        _git_prompt_stale=0
     fi
     local git_info="$_git_prompt_cache"
 
