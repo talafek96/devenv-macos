@@ -3,8 +3,7 @@ name: CI
 on:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
+  pull_request:  # every PR (into main or a pub/** branch) runs the checks
   workflow_dispatch:  # allow manual re-runs (e.g. after a hosted-runner outage)
 
 jobs:
